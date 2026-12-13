@@ -32,7 +32,7 @@ concurrency:
 jobs:
   data:
     name: Data checks and docs/ up to date
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # (Playwright 1.56.1 cannot install Chromium on ubuntu-latest, now 26.04)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,7 +50,7 @@ jobs:
 
   specs:
     name: Stored specs up to date
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # (Playwright 1.56.1 cannot install Chromium on ubuntu-latest, now 26.04)
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -76,7 +76,7 @@ jobs:
   # every view and dialog has a way back out (Back, Escape, its own button and the title), on a desktop and a phone screen
   nav:
     name: Ways back (views and dialogs)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # (Playwright 1.56.1 cannot install Chromium on ubuntu-latest, now 26.04)
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -97,7 +97,7 @@ jobs:
 
   render:
     name: 3D check, ${{ matrix.body }} (part ${{ matrix.part }} of 3)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # (Playwright 1.56.1 cannot install Chromium on ubuntu-latest, now 26.04)
     timeout-minutes: 90
     strategy:
       fail-fast: false

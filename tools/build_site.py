@@ -532,6 +532,11 @@ def main():
         with open(os.path.join(out, "data", name + ".json"), "w", encoding="utf-8") as f:
             json.dump(obj, f, separators=(",", ":"), ensure_ascii=False)
     shutil.copyfile(os.path.join(ROOT, "page.html"), os.path.join(out, "index.html"))
+    # the app icon and web manifest, for the tab and for a phone's home screen
+    shutil.copyfile(os.path.join(ROOT, "manifest.webmanifest"), os.path.join(out, "manifest.webmanifest"))
+    os.makedirs(os.path.join(out, "icons"), exist_ok=True)
+    for g in sorted(os.listdir(os.path.join(ROOT, "icons"))):
+        shutil.copyfile(os.path.join(ROOT, "icons", g), os.path.join(out, "icons", g))
     # Dave's 3D body (tools/build_body.py); without it the page falls back to the hand-built body
     body = os.path.join(ROOT, "data", "body.json")
     if os.path.exists(body):
