@@ -1,6 +1,6 @@
-<!doctype html><html lang="en-GB"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f3ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="Wardrobe"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en-GB"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#130f1e"><meta name="apple-mobile-web-app-title" content="Wardrobe"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#130f1e;color:#f7f3ff}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>The Wardrobe</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap">
 <style>
 /* Layout: a sticky bar (style tabs, search, jump links) over stacked sections: this week, outfits, builder, one-piece-many-outfits, picks, shortlist; sizes and the shop directory fold away at the bottom. The one ornament is a club-tie stripe band across the top. */
 :root{
@@ -997,6 +997,116 @@ dialog.zoom::backdrop{background:rgba(12,16,26,.55);-webkit-backdrop-filter:blur
   .bar{padding-block:10px}
 }
 @media (max-width:360px){.vbtn{font-size:.55rem}.vi{width:40px}}
+
+/* Playful dark (Dec 2026): a deep plum night with sweet-shop colours. Always dark. Each style has its own colour,
+   cards sit like stickers with a coloured offset shadow and tilt a little on hover, headings in Bricolage Grotesque
+   with a squiggle under them. Comes last so it wins over the layers above; the figure's own colours are unchanged. */
+:root,:root[data-theme],:root:not([data-theme="light"]){
+  --ground:#130f1e; --surface:#1d1830; --ink:#f7f3ff; --muted:#b4aacb; --line:#3b3156; --line-soft:#2c2543; --chip:#272040;
+  --green:#c8f560; --on-green:#16111f; --green-soft:#2f3a1c; --tan:#ffc85a; --claret:#ff6f7d; --on-claret:#1b0a0e; --claret-wash:#3d1b25;
+  --pop-1:#c8f560; --pop-2:#ff7ac6; --pop-3:#5fe3f2; --pop-4:#ffc85a; --pop-5:#a990ff; --pop-6:#ff8f5e; --pop-7:#7cf0b0; --pop-8:#ff6f7d; --pop-9:#8fb4ff;
+  --stripe-a:#ff7ac6; --stripe-b:#5fe3f2; --stripe-c:#ffc85a; --stripe-d:#c8f560; --brand-a:#a990ff; --brand-b:#130f1e; --gold:#ffc85a;
+  --r-card:22px; --r-ctl:16px;
+  --shadow-1:0 1px 0 rgba(255,255,255,.04) inset,0 2px 6px rgba(0,0,0,.35);
+  --shadow-2:0 2px 6px rgba(0,0,0,.35),0 18px 34px -12px rgba(0,0,0,.7);
+  --f-fun:"Bricolage Grotesque","Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-brand:var(--f-fun); --f-display:var(--f-fun);
+  color-scheme:dark;
+}
+body{background:var(--ground)}
+/* (the glows sit on one fixed layer painted once; a fixed background on body itself is repainted on every scroll) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(40rem 28rem at 8% -6%,color-mix(in srgb,var(--pop-5) 22%,transparent),transparent 70%),
+  radial-gradient(34rem 24rem at 96% 4%,color-mix(in srgb,var(--pop-2) 16%,transparent),transparent 70%),
+  radial-gradient(40rem 30rem at 60% 110%,color-mix(in srgb,var(--pop-3) 10%,transparent),transparent 70%)}
+::selection{background:var(--pop-2);color:#16111f}
+.stripe{height:8px;background:linear-gradient(90deg,var(--pop-2),var(--pop-4),var(--pop-1),var(--pop-3),var(--pop-5),var(--pop-2))}
+
+/* headings: chunky and friendly, a squiggle under the section titles */
+:is(.sec-head h2,.style-intro b,.mix-head h3,.fit-body h3,.cuts-head h3,.group-head h3,.intro h2,.week h2,.dept-head,.today-head h3,.mine-block h3,.fr-title h2,.cmp-head h2){font-family:var(--f-fun);font-weight:800;letter-spacing:-.02em}
+:is(.sec-head h2,.intro h2){padding-bottom:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cpath d='M2 6c8-6 12 4 20 0s12-6 20 0 12 4 20 0 12-6 20 0 12 4 20 0 10-5 16-1' fill='none' stroke='%23ff7ac6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/90px 9px no-repeat}
+.group-head h3::before,.dept-head::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--pop-4);margin-right:.45em;vertical-align:.08em;box-shadow:.7em 0 0 var(--pop-2),1.4em 0 0 var(--pop-3);margin-right:1.6em}
+.label{color:var(--pop-3)}
+a{color:var(--pop-3)}
+.linkbtn{color:var(--pop-3);text-decoration-style:wavy;text-underline-offset:4px}
+
+/* the masthead: a gradient wordmark and a logo that waves on hover */
+.mast h1 a.home{font-family:var(--f-fun);font-weight:800;letter-spacing:-.03em}
+.mast h1 .wm{background:linear-gradient(92deg,var(--pop-4),var(--pop-2) 45%,var(--pop-5) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mast .logo{border-radius:30%;transform:rotate(-6deg);box-shadow:4px 4px 0 var(--pop-2)}
+@media (prefers-reduced-motion:no-preference){
+  .mast h1 a.home:hover .logo{animation:wave .6s ease-in-out}
+  @keyframes wave{0%,100%{transform:rotate(-6deg)}30%{transform:rotate(10deg)}60%{transform:rotate(-14deg)}}
+}
+
+/* the bar: each style tab in its own colour */
+.tab,.bar .tab{font-family:var(--f-fun);font-weight:700;border-width:2px;border-color:var(--line-soft);background:var(--surface)}
+.bar .tabs .tab:nth-child(9n+1){--c:var(--pop-1)} .bar .tabs .tab:nth-child(9n+2){--c:var(--pop-2)} .bar .tabs .tab:nth-child(9n+3){--c:var(--pop-3)}
+.bar .tabs .tab:nth-child(9n+4){--c:var(--pop-4)} .bar .tabs .tab:nth-child(9n+5){--c:var(--pop-5)} .bar .tabs .tab:nth-child(9n+6){--c:var(--pop-6)}
+.bar .tabs .tab:nth-child(9n+7){--c:var(--pop-7)} .bar .tabs .tab:nth-child(9n+8){--c:var(--pop-8)} .bar .tabs .tab:nth-child(9n+9){--c:var(--pop-9)}
+.bar .tabs .tab::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--pop-1));margin-left:8px;vertical-align:.08em}
+.bar .tabs .tab:hover{border-color:var(--c,var(--pop-1))}
+.bar .tabs .tab[aria-pressed="true"]{background:var(--c,var(--pop-1));border-color:var(--c,var(--pop-1));color:#16111f;box-shadow:3px 3px 0 color-mix(in srgb,var(--c,var(--pop-1)) 40%,#000);transform:rotate(-2deg)}
+.bar .tabs .tab[aria-pressed="true"]::after{background:#16111f}
+.search input{border-width:2px;background-color:var(--surface)}
+.search input:focus-visible{border-color:var(--pop-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--pop-2) 25%,transparent)}
+.figmode{background:var(--chip)}
+.figmode button[aria-pressed="true"]{background:var(--pop-5);color:#16111f;font-weight:700}
+.vbtn[data-go="shop"]{--c:var(--pop-1)} .vbtn[data-go="sale"]{--c:var(--pop-8)} .vbtn[data-go="fits"]{--c:var(--pop-2)} .vbtn[data-go="build"]{--c:var(--pop-4)}
+.vbtn[data-go="list"]{--c:var(--pop-6)} .vbtn[data-go="guide"]{--c:var(--pop-3)} .vbtn[data-go="mine"]{--c:var(--pop-5)}
+.vbtn:hover{color:var(--c)}
+.vbtn[aria-current="page"]{color:#16111f;background:var(--c);font-weight:700}
+#list-n{background:var(--pop-2);color:#16111f}
+
+/* cards and tiles: stickers with a coloured offset shadow, cycling through the colours */
+.card,.tile,.fit,.look,.b-side,.today,.own,.b-tile,.addown,details.fold{border:2px solid var(--line-soft);border-radius:var(--r-card)}
+:is(.grid,.tiles,.fit-grid,.looks,.mix-grid,.b-tiles)>*:nth-child(6n+1){--c:var(--pop-1)} :is(.grid,.tiles,.fit-grid,.looks,.mix-grid,.b-tiles)>*:nth-child(6n+2){--c:var(--pop-2)}
+:is(.grid,.tiles,.fit-grid,.looks,.mix-grid,.b-tiles)>*:nth-child(6n+3){--c:var(--pop-3)} :is(.grid,.tiles,.fit-grid,.looks,.mix-grid,.b-tiles)>*:nth-child(6n+4){--c:var(--pop-4)}
+:is(.grid,.tiles,.fit-grid,.looks,.mix-grid,.b-tiles)>*:nth-child(6n+5){--c:var(--pop-5)} :is(.grid,.tiles,.fit-grid,.looks,.mix-grid,.b-tiles)>*:nth-child(6n+6){--c:var(--pop-6)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card,.tile,.b-tile,.fit{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,border-color .15s ease}
+  .card:hover,.tile:hover,.b-tile:hover,.fit:hover{transform:translateY(-4px) rotate(-.8deg);border-color:var(--c,var(--pop-1));box-shadow:6px 6px 0 var(--c,var(--pop-1))}
+  :is(.grid,.tiles)>*:nth-child(even):hover{transform:translateY(-4px) rotate(.8deg)}
+}
+.num{background:var(--c,var(--pop-1));color:#16111f}
+.pieces li:nth-child(4n+1) .num{background:var(--pop-1)} .pieces li:nth-child(4n+2) .num{background:var(--pop-2)} .pieces li:nth-child(4n+3) .num{background:var(--pop-3)} .pieces li:nth-child(4n+4) .num{background:var(--pop-4)}
+.now{color:var(--ink)}
+.is-sale .now,.cut-price b,.pp.is-cut{color:var(--claret)}
+.fit-total b{color:var(--pop-4)}
+
+/* chips, tags and buttons: bouncy pills and tilted stickers */
+.chip{border:2px solid var(--line-soft);background:var(--surface)}
+.chip:hover{border-color:var(--pop-1)}
+.chip[aria-pressed="true"]{background:var(--pop-1);border-color:var(--pop-1);color:#16111f}
+.tag,.wk-tag,.b-on{font-family:var(--f-fun);font-weight:800;transform:rotate(-3deg);display:inline-block}
+.tag-big,.cut{background:var(--claret);color:#1b0a0e;box-shadow:2px 2px 0 color-mix(in srgb,var(--claret) 45%,#000)}
+.tag-pre{border:2px solid var(--pop-4);color:var(--pop-4)}
+.cut-pct{background:var(--claret);color:#1b0a0e;transform:rotate(-3deg);font-family:var(--f-fun);font-weight:800}
+.btn{border-radius:999px;font-weight:700;box-shadow:3px 3px 0 color-mix(in srgb,var(--green) 40%,#000)}
+.btn.ghost{box-shadow:none}
+.more{background:var(--pop-5);color:#16111f;font-weight:800;font-family:var(--f-fun);box-shadow:4px 4px 0 color-mix(in srgb,var(--pop-5) 40%,#000)}
+.more:hover{background:var(--pop-2);color:#16111f}
+@media (prefers-reduced-motion:no-preference){
+  .chip,.tab,.btn,.more{transition:transform .2s cubic-bezier(.34,1.56,.64,1),background-color .15s ease,border-color .15s ease}
+  .chip:active,.tab:active,.btn:active,.more:active{transform:scale(.94)}
+}
+.tip,.formula{background:color-mix(in srgb,var(--pop-5) 14%,var(--surface));border:2px dashed color-mix(in srgb,var(--pop-5) 55%,transparent)}
+.state{border:2px dashed var(--pop-3)}
+
+/* phones: the tab bar's current part in its own colour */
+@media (max-width:760px){
+  .views{background:color-mix(in srgb,var(--surface) 90%,transparent);border-top:2px solid var(--line-soft)}
+  .vbtn[aria-current="page"]{background:none!important;color:var(--c)}
+  .vbtn[aria-current="page"] .vi{background:var(--c);color:#16111f;stroke:#16111f}
+  .bar .tabs .tab[aria-pressed="true"]{transform:none}
+}
+.bar .tabs .tab{padding:8px 13px}
+.bar .tabs .tab::after{width:7px;height:7px;margin-left:7px}
+/* GPU, 14 Dec: no frosted blur behind the bar, the phone tab bar or a dialog (each blur is redrawn on every scroll
+   frame, and was most of the page's GPU use); nearly solid colours in their place */
+.bar::before{background:color-mix(in srgb,var(--ground) 94%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0 0 22px 22px}
+dialog.zoom::backdrop{background:rgba(10,7,16,.78);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (max-width:760px){.views{background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 </style>
 
 <a class="skip" href="#main" data-skip>Skip to the page's content</a>
@@ -8085,7 +8195,7 @@ var liveR=null,liveStack=[];
 function liveRenderer(){
   if(liveR&&!liveR.lost)return liveR;
   var T=window.THREE,r=new T.WebGLRenderer({antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(window.innerWidth<700?1.5:2,window.devicePixelRatio||1));
+  r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));   /* (1.5 at most, 14 Dec: at 2 a retina screen drew nearly twice the pixels for little gain) */
   r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
   r.domElement.addEventListener("webglcontextlost",function(e){e.preventDefault();r.lost=true;liveStack.forEach(function(h){h.lostCtx();});},false);
   r.domElement.className="v3-cv";liveR=r;return r;
@@ -8124,6 +8234,8 @@ document.addEventListener("click",function(e){var t=e.target,b=t.closest&&t.clos
   else if(b.hasAttribute("data-dkpose")){var pi=POSES.map(function(p){return p[0];}).indexOf(v.pose()),nk=POSES[(pi+1)%POSES.length][0];poseSet(nk);v.pose(nk);v.say(poseName(nk));}
   else{var k=b.getAttribute("data-dkwear"),on=DKWEAR[k],o={};o[k]=b.getAttribute("aria-pressed")==="true"?on[2]:on[0];v.wear(o);dockWear(dk,v);}
   dockSync(dk,v);});
+/* the last tap, key or slider anywhere on the page: live views draw at full rate for a moment after it (Live3D's loop) */
+var live3DPoke=0;["pointerdown","keydown","input","change","wheel"].forEach(function(t){document.addEventListener(t,function(){live3DPoke=Date.now();},{capture:true,passive:true});});
 function Live3D(box,pieces,opt){
   opt=opt||{};
   /* how it is worn, kept while the pieces change: zip "" as worn, "up" or "open" (the Zip up / Unzip button); tuck ""
@@ -8165,12 +8277,24 @@ function Live3D(box,pieces,opt){
   function clampPan(v){var L=panLim();return Math.max(Math.min(0,L[0]),Math.min(Math.max(0,L[1]),v))*Math.min(1,z/0.25);}
   function place(){var c=camAt(z,o.k);cam.position.set(0,c.y+pan,c.d);cam.lookAt(0,c.look+pan,0);}
   function shown(){return box.isConnected&&box.offsetParent!==null&&box.clientWidth>0;}
+  /* (GPU, 14 Dec: the model used to be drawn 60 times a second for as long as a view was open, even standing still or
+     scrolled out of sight. Now it is drawn at full rate only while something moves (turning to a view, zooming,
+     panning, a pose blend, a lit garment) or for 1.5 s after any tap, key or slider on the page; turning by itself
+     it is drawn 30 times a second at the same speed; standing still, about 3 times a second so a late change still
+     shows; scrolled out of sight or in a hidden tab, not at all) */
+  var lastDraw=0,lastT=0,seen=true,io=null;
+  if(window.IntersectionObserver){io=new IntersectionObserver(function(en){seen=en[en.length-1].isIntersecting;if(seen&&h.active){clearTimeout(h.tm);cancelAnimationFrame(h.raf);h.raf=requestAnimationFrame(loop);}});io.observe(box);}
   function loop(){
     if(!h.on||!h.active)return;
     if(!box.isConnected){h.stop();return;}
-    if(!shown()){h.tm=setTimeout(function(){h.raf=requestAnimationFrame(loop);},400);return;}
+    if(!shown()||!seen||document.hidden){h.tm=setTimeout(function(){h.raf=requestAnimationFrame(loop);},400);lastT=0;return;}
+    var now=Date.now(),dt=lastT?Math.min(0.1,(now-lastT)/1000):1/60;lastT=now;
+    var moving=tRot!=null||!!drag||!!pinch||!!tw||!!flash||Math.abs(tZ-z)>1e-4||Math.abs(clampPan(tPan)-pan)>1e-4||now-live3DPoke<1500,
+        gap=moving?0:spin?33:330;
+    if(gap&&now-lastDraw<gap){if(opt.onFrame){try{opt.onFrame(h);}catch(e){}}h.raf=requestAnimationFrame(loop);return;}
+    lastDraw=now;
     fit();
-    if(tRot!=null){rot+=(tRot-rot)*0.14;if(Math.abs(tRot-rot)<0.002){rot=tRot;tRot=null;}}else if(spin&&!drag)rot+=0.006;
+    if(tRot!=null){rot+=(tRot-rot)*0.14;if(Math.abs(tRot-rot)<0.002){rot=tRot;tRot=null;}}else if(spin&&!drag)rot+=0.36*dt;
     z+=(tZ-z)*0.16;if(!drag||drag.ax!=="y")pan+=(clampPan(tPan)-pan)*0.2;
     /* (from one pose to the next in under half a second, once, when asked: he does not move by himself) */
     if(tw){var f=Math.min(1,(Date.now()-tw.t0)/450);poseApply(tw.R,poseMix(tw.a,tw.b,f*f*(3-2*f)));if(f>=1){tw=null;anchor(o);}}
@@ -8251,7 +8375,7 @@ function Live3D(box,pieces,opt){
     catch(e){url="";}finally{if(ob)dispose3D(ob);try{r.render(o.scene,cam);}catch(e){}}return url;};
   h.k=function(){return o.k;};
   h.lostCtx=function(){h.active=false;cancelAnimationFrame(h.raf);clearTimeout(h.tm);if(h.onLost)h.onLost();};
-  h.stop=function(){if(!h.on)return;h.on=false;h.active=false;cancelAnimationFrame(h.raf);clearTimeout(h.tm);dispose3D(o);
+  h.stop=function(){if(!h.on)return;h.on=false;h.active=false;if(io)io.disconnect();cancelAnimationFrame(h.raf);clearTimeout(h.tm);dispose3D(o);
     box.removeEventListener("keydown",onKey);if(tip.parentNode)tip.parentNode.removeChild(tip);
     var i=liveStack.indexOf(h),top=i===liveStack.length-1;if(i>=0)liveStack.splice(i,1);
     if(el.parentNode===box)box.removeChild(el);

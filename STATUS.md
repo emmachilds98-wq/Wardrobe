@@ -25,6 +25,14 @@ The long history and the reasons behind each rule are in `UPGRADE_PLAN.md`; how 
 
 ## Now
 
+**14 Dec: playful dark look, and less GPU** (this PR). Emma asked for the app to feel more fun and playful, still
+dark. A last CSS layer in `page.html` ("Playful dark"): always dark, a deep plum ground with soft glows, lime, pink,
+cyan and yellow pops, each style tab its own colour, cards as stickers that tilt on hover, headings in Bricolage
+Grotesque with a squiggle. She also said the Claude app was struggling with GPU use, so: no frosted blurs (bar, phone
+tab bar, dialogs), the glows on one fixed layer painted once, and the live 3D model (`Live3D`'s loop) drawn at full
+rate only while something moves or just after a tap, 30 a second while turning by itself (60 before), about 3 a second
+standing still, and not at all scrolled out of sight (was 60 a second whatever happened); pixel ratio at most 1.5.
+
 **18 Oct: the photos' readings shipped with the outfits** (UPGRADE_PLAN 2zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz, PR #103). Speed fix
 2: each piece's colours and pattern, read from its shop photo when the site is built (`tools/specs.js`,
 `data/looks.json`), ride on its item, so drawing an outfit no longer fetches photo packs to read them on the device
