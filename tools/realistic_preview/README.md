@@ -36,7 +36,7 @@ Jobs run one at a time, at below-normal priority, through the generator command.
   "allowed_origins": ["https://emmachilds98-wq.github.io", "http://localhost:8000", "http://127.0.0.1:8000"],
   "dave_image": "C:/Users/Emma/DaveAI/outputs/approved/dave.png",
   "cache_dir": "C:/Users/Emma/DaveAI/outputs/wardrobe",
-  "command": ["C:/Users/Emma/DaveAI/ComfyUI_windows_portable/python_embeded/python.exe",
+  "command": ["C:/Users/Emma/DaveAI/ComfyUI/python_embeded/python.exe",
               "C:/Users/Emma/DaveAI/work/wardrobe_swap.py",
               "--dave", "{dave}", "--out", "{out}", "--desc", "{desc}", "--garments", "{garments}"],
   "timeout_s": 900
