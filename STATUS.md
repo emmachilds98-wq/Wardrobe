@@ -25,6 +25,12 @@ The long history and the reasons behind each rule are in `UPGRADE_PLAN.md`; how 
 
 ## Now
 
+**14 Dec: "Real Dave" view (this PR, draft).** A photo of Dave in the outfit, made on Emma's own PC with free local
+models. The page holds nothing of Dave: on a computer where it was opened once with `?real=1`, it asks the service in
+`tools/realistic_preview/` (127.0.0.1:7861) and shows a **Real Dave** button in the outfit view only when that answers.
+Not remembered as the starting view, stops the 3D model while shown, and does not work inside the artifact (it can't
+reach the PC). Setup and the generator contract: `tools/realistic_preview/README.md`.
+
 **14 Dec: playful dark look, and less GPU** (this PR). Emma asked for the app to feel more fun and playful, still
 dark. A last CSS layer in `page.html` ("Playful dark"): always dark, a deep plum ground with soft glows, lime, pink,
 cyan and yellow pops, each style tab its own colour, cards as stickers that tilt on hover, headings in Bricolage
