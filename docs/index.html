@@ -8610,12 +8610,17 @@ function frTab(t){FR.tab=t;var fr=$("fr");if(fr)fr.setAttribute("data-tab",t);Ar
 /* ---- Real Dave: a photo of Dave in the outfit, made on Emma's own PC ----
    Nothing of Dave is in this page or its files. A small service on her PC (tools/realistic_preview, port 7861) holds
    the approved photo of him and makes the pictures with her local models; the page only asks it, and shows the
-   "Real Dave" view when it answers. The page asks only on a computer where the page was opened once with ?real=1
+   "Real Dave" view when it answers. The page asks only on a device where the page was opened once with ?real=1
+   (or ?real=https://... for her PC's private address, from her phone)
    (so nobody else's browser is asked to reach their own computer), and never from inside the artifact. */
 var REAL={ok:false,base:"http://127.0.0.1:7861",want:"",timer:0,busy:false};
 (function(){
-  try{var q=new URLSearchParams(location.search).get("real");if(q==="1")localStorage.setItem("dw-real","1");else if(q==="0")localStorage.removeItem("dw-real");}catch(e){}
-  var on=false;try{on=localStorage.getItem("dw-real")==="1";}catch(e){}
+  /* ?real=1 looks on this computer; ?real=https://... (her PC's private https address) is for her phone; ?real=0 stops looking */
+  try{var q=new URLSearchParams(location.search).get("real");
+    if(q==="1")localStorage.setItem("dw-real","1");
+    else if(q&&/^https:\/\/[a-z0-9.\-]+(:\d+)?\/?$/i.test(q))localStorage.setItem("dw-real",q.replace(/\/$/,""));
+    else if(q==="0")localStorage.removeItem("dw-real");}catch(e){}
+  var on=false;try{var rv=localStorage.getItem("dw-real")||"";on=!!rv;if(/^https:/.test(rv))REAL.base=rv;}catch(e){}
   if(!on||!/^https?:$/.test(location.protocol)||!window.fetch)return;
   var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},2500);
   fetch(REAL.base+"/health",{signal:ac?ac.signal:undefined,cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
